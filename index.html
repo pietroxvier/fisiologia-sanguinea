@@ -1,0 +1,1006 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fisiologia Sanguínea</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: capa com microscopia viva, quiz em duas colunas (mapa de hemácias + pergunta), aulas em cartão único.
+   Tipografia: Bricolage (títulos) · Nunito (texto) · Caveat (voz da Gotinha) · DM Mono (números e rótulos). */
+:root {
+  --bg: #eef5fb; --surface: #ffffff; --ink: #14243a; --muted: #5f7388; --line: #d9e6f1; --line-soft: #e6eff7;
+  --brand: #0d9fe9; --brand-deep: #0a74ab; --brand-soft: #dcf0fc;
+  --blood: #d61f3e; --blood-deep: #8e1228; --blood-soft: #fde3e8;
+  --ok: #16a672; --ok-deep: #0e7a54; --ok-soft: #dcf5ea;
+  --bad: #e0455b; --bad-deep: #a82a3e; --bad-soft: #fde4e8;
+  --sun: #ffc83d; --sun-deep: #c79200; --teal: #14b8a6;
+  --bgop: .12; --shadow: rgba(10, 60, 100, .25);
+  --f-display: "Bricolage Grotesque", "Nunito", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand: "Caveat", "Segoe Print", cursive;
+  --f-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a121d; --surface: #111e2e; --ink: #e8f1fa; --muted: #8fb0c4; --line: #223a4f; --line-soft: #182b3c;
+    --brand: #35b3f5; --brand-deep: #1a7fb5; --brand-soft: #123a52;
+    --blood: #ff5470; --blood-deep: #a21a35; --blood-soft: #43202a;
+    --ok: #3ccf98; --ok-deep: #1a8a64; --ok-soft: #0f3a2c; --bad: #ff7a8c; --bad-deep: #b23a4d; --bad-soft: #43202a;
+    --bgop: .06; --shadow: rgba(0, 0, 0, .5); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a121d; --surface: #111e2e; --ink: #e8f1fa; --muted: #8fb0c4; --line: #223a4f; --line-soft: #182b3c;
+  --brand: #35b3f5; --brand-deep: #1a7fb5; --brand-soft: #123a52;
+  --blood: #ff5470; --blood-deep: #a21a35; --blood-soft: #43202a;
+  --ok: #3ccf98; --ok-deep: #1a8a64; --ok-soft: #0f3a2c; --bad: #ff7a8c; --bad-deep: #b23a4d; --bad-soft: #43202a;
+  --bgop: .06; --shadow: rgba(0, 0, 0, .5); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 500 16px/1.55 var(--f-body);
+  padding-block: 18px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: var(--bgop); pointer-events: none; }
+.wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 18px; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+/* topo */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 1.05rem var(--f-display); letter-spacing: .16em; }
+.mark { width: 38px; height: 38px; border-radius: 13px 13px 13px 4px; background: var(--blood); display: grid; place-items: center; box-shadow: 0 3px 0 var(--blood-deep); }
+.mark svg { width: 20px; height: 20px; }
+.tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font: 500 .72rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brand-deep); background: var(--brand-soft); padding: 7px 12px; border-radius: 999px; }
+.snd { display: inline-flex; align-items: center; gap: 7px; font: 700 .8rem var(--f-body); border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px 5px 9px; cursor: pointer; }
+.snd svg { width: 16px; height: 16px; }
+.snd[aria-pressed="false"] { color: var(--muted); }
+
+/* cartões e botões */
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 26px; box-shadow: 0 6px 0 var(--line), 0 20px 36px -20px var(--shadow); min-width: 0; }
+#app > * { animation: enter .45s cubic-bezier(.2, .8, .2, 1) both; }
+.btn {
+  --c: var(--brand); --d: var(--brand-deep); --t: #fff;
+  display: inline-flex; align-items: center; gap: 12px; cursor: pointer; position: relative;
+  font: 800 1rem/1 var(--f-display); letter-spacing: .01em; color: var(--t); background: var(--c);
+  border: 0; padding: 14px 16px 14px 22px; border-radius: 20px 20px 20px 6px;
+  box-shadow: 0 5px 0 var(--d), 0 14px 18px -10px rgba(0, 0, 0, .4);
+  transition: transform .14s cubic-bezier(.3, 1.6, .5, 1), box-shadow .14s;
+}
+.btn .ar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .24); display: grid; place-items: center; transition: transform .2s; }
+.btn .ar svg { width: 15px; height: 15px; }
+.btn:hover { transform: translateY(-2px) rotate(-1.4deg); box-shadow: 0 7px 0 var(--d), 0 18px 22px -10px rgba(0, 0, 0, .4); }
+.btn:hover .ar { transform: translateX(3px); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--d); }
+.btn.blood { --c: var(--blood); --d: var(--blood-deep); }
+.btn.sun { --c: var(--sun); --d: var(--sun-deep); --t: #3b2a00; }
+.btn.ok { --c: var(--ok); --d: var(--ok-deep); }
+.btn.soft { --c: var(--brand-soft); --d: var(--line); --t: var(--brand-deep); box-shadow: 0 5px 0 var(--d); }
+.btn.soft .ar { background: rgba(13, 159, 233, .16); }
+.btn.glass { --c: rgba(255, 255, 255, .14); --d: rgba(0, 0, 0, .35); --t: #fff; box-shadow: 0 5px 0 var(--d), inset 0 0 0 2px rgba(255, 255, 255, .5); }
+.btn.sm { padding: 10px 12px 10px 16px; font-size: .88rem; }
+.btn.sm .ar { width: 22px; height: 22px; }
+.btn[disabled] { opacity: .4; cursor: default; transform: none; box-shadow: 0 3px 0 var(--d); }
+.btn.pulse { animation: bpulse 2.2s infinite; }
+
+/* capa */
+.hero { position: relative; overflow: hidden; border-radius: 30px; min-height: 540px; background: #3a0f1f; color: #fff; box-shadow: 0 8px 0 #1c0710, 0 28px 50px -22px rgba(120, 10, 40, .6); display: grid; }
+.hcv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tint { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(26, 6, 18, .93) 0%, rgba(60, 10, 32, .66) 52%, rgba(26, 6, 18, .3) 100%); }
+.hin { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: center; padding: clamp(22px, 5vw, 52px); }
+.hcopy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.eyebrow { font: 500 .74rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #ffd6a0; background: rgba(255, 255, 255, .1); padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); }
+.hero h1 { margin: 0; display: grid; justify-items: start; }
+.h-a { font: 800 clamp(2.6rem, 9.5vw, 5.3rem)/.95 var(--f-display); letter-spacing: -.035em; }
+.h-b { font: 700 clamp(3rem, 11vw, 6.2rem)/.8 var(--f-hand); color: #ffc66b; transform: rotate(-3deg); transform-origin: left; margin-top: .12em; text-shadow: 0 3px 0 rgba(0, 0, 0, .35); padding-left: .06em; }
+.lead { margin: 0; max-width: 44ch; color: rgba(255, 255, 255, .88); font-weight: 600; font-size: 1.05rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.chip { font: 500 .78rem var(--f-mono); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .26); padding: 6px 12px; border-radius: 999px; }
+.chip b { color: #ffc66b; font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 4px; }
+.stage { position: relative; min-height: 340px; display: grid; place-items: center; }
+.gota-big { width: min(230px, 62%); cursor: pointer; z-index: 2; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
+.gota-big.boing { animation: boing .55s; }
+.say { position: absolute; top: 4%; right: 2%; z-index: 3; background: #ffc66b; color: #3b2a00; font: 700 1.35rem/1.05 var(--f-hand); padding: 8px 16px; border-radius: 18px 18px 18px 4px; transform: rotate(3deg); animation: bob 4s ease-in-out infinite; }
+.oc { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle, #f7b9a9 0 20%, #ee7a69 42%, #cb3a37 76%, #8c1a22 100%); box-shadow: 0 6px 12px rgba(0, 0, 0, .4), inset 0 -3px 0 rgba(0, 0, 0, .15);
+  animation: orbit var(--t) linear infinite; animation-delay: var(--dl); }
+.rise { animation: enter .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) both; }
+
+/* quiz */
+.qgrid { display: grid; grid-template-columns: 262px 1fr; gap: 18px; align-items: start; }
+.side { padding: 20px; display: grid; gap: 16px; position: sticky; top: 12px; }
+.qnum { display: flex; align-items: baseline; gap: 8px; }
+.qnum b { font: 800 4.4rem/.85 var(--f-display); color: transparent; -webkit-text-stroke: 2px var(--blood); letter-spacing: -.04em; }
+.qnum span { font: 500 1rem var(--f-mono); color: var(--muted); }
+.tpill { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 500 .72rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px 6px 10px; border-radius: 999px; border: 2px solid var(--tc); background: color-mix(in srgb, var(--tc) 14%, var(--surface)); }
+.tpill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
+.map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.mc { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 500 .68rem var(--f-mono); color: var(--muted); background: var(--line-soft); border: 2px solid transparent; }
+.mc svg { width: 55%; height: 55%; }
+.mc.ok { background: var(--ok); color: #fff; animation: pop .4s cubic-bezier(.2, 1.4, .4, 1); }
+.mc.bad { background: var(--bad); color: #fff; animation: pop .4s cubic-bezier(.2, 1.4, .4, 1); }
+.mc.cur { border-color: var(--brand); color: var(--brand-deep); background: var(--brand-soft); animation: ring 1.6s infinite; }
+.sts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.st { background: var(--brand-soft); border-radius: 16px 16px 16px 4px; padding: 10px 12px; }
+.st small { display: block; font: 500 .64rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.st b { font: 800 1.5rem/1.2 var(--f-display); display: flex; align-items: center; gap: 6px; }
+.st .di { width: 18px; height: 18px; color: var(--blood); }
+.st.hot { background: var(--sun); color: #3b2a00; }
+.st.hot small { color: #6b4e00; }
+.st.hot .di { animation: bob 1s ease-in-out infinite; }
+.qmain { padding: 26px; display: grid; gap: 18px; }
+.qt { margin: 0; font: 700 clamp(1.3rem, 3.4vw, 1.75rem)/1.2 var(--f-display); letter-spacing: -.012em; text-wrap: balance; }
+.opts { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.opt {
+  width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; text-align: left;
+  font: 700 1rem/1.35 var(--f-body); color: var(--ink); background: var(--surface); cursor: pointer;
+  border: 2px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 11px 16px 11px 14px; box-shadow: 0 4px 0 var(--line);
+  transition: transform .14s cubic-bezier(.3, 1.6, .5, 1), box-shadow .14s, background .15s, border-color .15s;
+}
+.opt:hover:not(:disabled) { transform: translateY(-2px) rotate(-.45deg); border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 6px 0 var(--brand-deep); }
+.opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-deep); }
+.opt .k { width: 36px; height: 36px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: var(--brand-soft); color: var(--brand-deep); display: grid; place-items: center; transition: background .2s, color .2s; }
+.opt .k i { font: 800 .95rem var(--f-display); font-style: normal; transform: rotate(45deg); }
+.opt:hover:not(:disabled) .k { background: var(--brand); color: #fff; }
+.opt .t { min-width: 0; overflow-wrap: anywhere; }
+.opt:disabled { cursor: default; }
+.opt.ok { background: var(--ok-soft); border-color: var(--ok); box-shadow: 0 4px 0 var(--ok-deep); animation: bounce .5s; }
+.opt.ok .k { background: var(--ok); color: #fff; }
+.opt.bad { background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 4px 0 var(--bad-deep); animation: shake .45s; }
+.opt.bad .k { background: var(--bad); color: #fff; }
+.opt.dim { opacity: .5; box-shadow: none; }
+.fb { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: center; animation: pop .4s cubic-bezier(.2, 1.4, .4, 1); }
+.fb .gw svg { width: 100%; height: auto; display: block; }
+.fbt { border-radius: 20px 20px 20px 6px; padding: 12px 16px; min-width: 0; }
+.fb.ok .fbt { background: var(--ok-soft); }
+.fb.bad .fbt { background: var(--bad-soft); }
+.fbt strong { display: block; font: 700 1.9rem/1 var(--f-hand); }
+.fb.ok strong { color: var(--ok); }
+.fb.bad strong { color: var(--bad); }
+.fbt p { margin: 4px 0 0; font-weight: 600; }
+.fire { display: inline-block; margin-top: 6px; font: 500 .72rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; background: var(--sun); color: #3b2a00; border-radius: 999px; padding: 3px 10px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.row.end { justify-content: flex-end; }
+.hint { font: 500 .72rem var(--f-mono); color: var(--muted); text-align: center; margin: 0; }
+
+/* resultado */
+.res { max-width: 800px; margin: 0 auto; width: 100%; overflow: hidden; display: grid; }
+.rb { position: relative; display: grid; justify-items: center; gap: 12px; padding: 30px 20px 26px; color: #fff; overflow: hidden; background: #3a0f1f; }
+.rb .hcv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rb .tint { background: linear-gradient(180deg, rgba(26, 6, 18, .55), rgba(26, 6, 18, .88)); }
+.rb > *:not(.hcv):not(.tint) { position: relative; z-index: 1; }
+.eyebrow2 { font: 500 .74rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #ffd6a0; }
+.ring { --p: 0; width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#ffc66b calc(var(--p) * 1%), rgba(255, 255, 255, .2) 0); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.ring div { width: 126px; height: 126px; border-radius: 50%; background: #2a0b17; display: grid; place-items: center; align-content: center; }
+.ring b { font: 800 2.5rem/1 var(--f-display); }
+.ring span { font: 500 .68rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #ffd6a0; }
+.rb h2 { margin: 0; font: 800 clamp(1.5rem, 5vw, 2.2rem)/1.05 var(--f-display); text-align: center; letter-spacing: -.02em; text-wrap: balance; }
+.rb h2 em { font: 700 1.25em var(--f-hand); color: #ffc66b; font-style: normal; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.stat { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .26); border-radius: 16px 16px 16px 4px; padding: 8px 16px; font: 500 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.stat b { display: block; font: 800 1.4rem/1.1 var(--f-display); letter-spacing: 0; }
+.rbody { padding: 22px; display: grid; gap: 18px; }
+.review { display: grid; gap: 12px; }
+.sect { font: 500 .74rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rev { border: 2px solid var(--line); border-radius: 18px 18px 18px 5px; padding: 14px 16px; display: grid; gap: 6px; font-size: .94rem; }
+.rev small { font: 500 .68rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rev .q { font: 700 1.05rem/1.25 var(--f-display); }
+.rev .yours { color: var(--bad); font-weight: 800; }
+.rev .right { color: var(--ok); font-weight: 800; }
+.cf { position: fixed; top: -14px; width: 9px; height: 14px; border-radius: 2px; z-index: 50; pointer-events: none; animation: fall linear forwards; }
+
+/* aulas */
+.lesson { max-width: 780px; margin: 0 auto; width: 100%; padding: 24px; display: grid; gap: 16px; }
+.lh { display: grid; gap: 6px; }
+.lh h2 { margin: 0; font: 800 clamp(1.5rem, 5vw, 2.1rem)/1.05 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.lh .yq { font: 600 .85rem var(--f-body); color: var(--muted); border-left: 4px solid var(--blood); padding-left: 10px; }
+.vein { height: 12px; border-radius: 999px; background: var(--line-soft); position: relative; }
+.vein i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blood), #ff6b81); transition: width .4s; position: relative; }
+.vein i::after { content: ""; position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #f7b9a9 0 20%, #ee7a69 45%, #cb3a37 80%); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 500 .74rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+.scene { position: relative; overflow: hidden; border: 2px solid var(--line); border-radius: 22px; background: #fbeee6; }
+.scv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.scene .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .4)); }
+.sv { position: relative; width: 100%; height: auto; display: block; max-height: 360px; }
+.coach { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center; }
+.cm svg { width: 100%; height: auto; display: block; }
+.talk { background: var(--brand-soft); border-radius: 20px 20px 20px 6px; padding: 13px 16px; font-weight: 700; animation: pop .35s ease both; min-width: 0; }
+.tip { background: var(--sun); color: #3b2a00; border-radius: 20px 20px 6px 20px; padding: 12px 16px; font: 700 1.4rem/1.15 var(--f-hand); animation: pop .45s .15s cubic-bezier(.2, 1.4, .4, 1) both; transform: rotate(-.6deg); }
+.tip b { display: block; font: 500 .68rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+.dots { display: flex; gap: 8px; justify-content: center; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); transition: transform .2s, background .2s; }
+.dots i.on { background: var(--blood); transform: scale(1.35); }
+
+/* cenas SVG */
+.sv text { font: 700 11.5px var(--f-body); fill: #14243a; }
+.sv .mut { fill: #5f7388; font-weight: 600; }
+.sv .lb { fill: var(--brand-deep); font: 500 10px var(--f-mono); letter-spacing: .1em; }
+.sv .bd { fill: #d61f3e; }
+.sv .big { font: 700 14px var(--f-display); }
+.sv .pl { font-size: 10px; fill: #14243a; }
+.sv .on { fill: #fff; }
+.sv .hl { fill: #d61f3e; font-weight: 800; }
+.sv .ln { fill: none; stroke: #14243a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sv .mono { font: 500 10px var(--f-mono); }
+.pulse2, .shr, .gro, .gro2, .spin, .settle, .alb, .trip, .lunge, .wig { transform-box: fill-box; transform-origin: center; }
+.pulse2 { animation: pls 2.5s ease-in-out infinite; }
+.spin { animation: spin 3s linear infinite; }
+.settle { transform-origin: 50% 100%; animation: settle 6s ease-in-out infinite; }
+.unmix { animation: unmix 6s ease-in-out infinite; }
+.alb { animation: bobs 3s ease-in-out infinite; }
+.flow { stroke-dasharray: 6 6; animation: flow 1s linear infinite; }
+.draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 6s ease-in-out infinite; }
+.bx { transform-box: fill-box; transform-origin: left center; animation: bx .8s ease-out var(--d, 0s) both; }
+.dot { opacity: 0; animation: dotfall 2.4s linear var(--d, 0s) infinite; }
+.tv { opacity: 0; animation: tv 5s ease-in-out var(--d, 0s) infinite; }
+.trip { animation: trip 7s ease-in-out infinite; }
+.lunge { animation: lunge 4s ease-in-out infinite; }
+.wig { animation: wig 1.6s ease-in-out infinite; }
+.o2 { opacity: 0; animation: bind 6s ease-in-out var(--d, 0s) infinite; }
+.dv0 { animation: dv0 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.dv1 { animation: dv1 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.dv2 { animation: dv2 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.dg { animation: dg 6s ease-in-out infinite; }
+.pass { animation: pass 4s linear var(--d, 0s) infinite; }
+.land { animation: land 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sweep { animation: sweep 5s ease-in-out infinite; }
+.site { animation: site 5s ease-in-out var(--d, 0s) infinite; }
+.nd rect { animation: ndp var(--cyc) ease-in-out var(--d) infinite; }
+.trav { animation: trav linear infinite; }
+.fa { animation: fadeIn 5s infinite; }
+.fbk { opacity: 0; animation: fadeOut 5s infinite; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bobs { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.7) translateY(8px); } }
+@keyframes bpulse { 0% { box-shadow: 0 5px 0 var(--d), 0 0 0 0 rgba(214, 31, 62, .55); } 70%, 100% { box-shadow: 0 5px 0 var(--d), 0 0 0 18px rgba(214, 31, 62, 0); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(13, 159, 233, .5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(13, 159, 233, 0); } }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes bounce { 30% { transform: scale(1.03, .96); } 55% { transform: scale(.98, 1.03); } }
+@keyframes boing { 30% { transform: scale(1.14, .88); } 60% { transform: scale(.94, 1.07); } }
+@keyframes orbit { from { transform: rotate(0deg) translateX(var(--r)) rotate(0deg) scale(var(--s, 1)); } to { transform: rotate(360deg) translateX(var(--r)) rotate(-360deg) scale(var(--s, 1)); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+@keyframes fadeIn { 0%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes fadeOut { 0%, 48% { opacity: 0; } 52%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+@keyframes draw { 0% { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes bx { from { transform: scaleX(0); } }
+@keyframes dotfall { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--y)); } }
+@keyframes tv { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 1; } 55% { opacity: 1; transform: translate(var(--x), var(--y)); } 70%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes settle { 0%, 12% { transform: scaleY(0); } 55%, 100% { transform: scaleY(1); } }
+@keyframes unmix { 0%, 12% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes trip { 0% { transform: translateX(0) scale(1); fill: #e8505b; } 86% { transform: translateX(216px) scale(1); fill: #9aa0ad; } 98%, 100% { transform: translateX(238px) scale(0); fill: #9aa0ad; } }
+@keyframes lunge { 0%, 10% { transform: translateX(0); } 50% { transform: translateX(72px); } 100% { transform: translateX(0); } }
+@keyframes wig { 0%, 100% { transform: translateY(-4px) rotate(-2deg); } 50% { transform: translateY(4px) rotate(2deg); } }
+@keyframes bind { 0% { opacity: 0; transform: translate(var(--x), var(--y)); } 18% { opacity: 1; } 38%, 85% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(0, 0); } }
+@keyframes dv0 { 0%, 14% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1.1, .8); } }
+@keyframes dv1 { 0%, 26% { opacity: 0; transform: translateX(0) scale(.6); } 46%, 88% { opacity: 1; transform: translateX(-28px) scale(1); } 100% { opacity: 0; } }
+@keyframes dv2 { 0%, 26% { opacity: 0; transform: translateX(0) scale(.6); } 46%, 88% { opacity: 1; transform: translateX(28px) scale(1); } 100% { opacity: 0; } }
+@keyframes dg { 0%, 10% { transform: scale(1); } 60%, 100% { transform: scale(1.5); } }
+@keyframes pass { from { transform: translateX(-190px); } to { transform: translateX(190px); } }
+@keyframes land { 0% { opacity: 1; transform: translate(-170px, -44px); } 52% { transform: translate(0, 0) scale(1); } 64%, 90% { transform: translate(0, 2px) scale(1.5, .62); } 100% { opacity: 0; transform: translate(0, 2px) scale(1.5, .62); } }
+@keyframes sweep { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(260px); } }
+@keyframes site { 0%, 15% { fill: var(--brand); } 40%, 100% { fill: #14243a; } }
+@keyframes ndp { 0%, 20%, 100% { fill: var(--surface); stroke: var(--line); } 3%, 14% { fill: var(--brand-soft); stroke: var(--brand); } }
+@keyframes trav { 0% { opacity: 0; transform: translateY(0); } 3% { opacity: 1; } 76% { opacity: 1; } 92%, 100% { opacity: 0; transform: translateY(var(--dy)); } }
+
+@media (max-width: 800px) {
+  .hin { grid-template-columns: 1fr; }
+  .stage { order: -1; min-height: 250px; }
+  .qgrid { grid-template-columns: 1fr; }
+  .side { position: static; grid-template-columns: 1fr auto; padding: 16px; gap: 12px; align-items: center; }
+  .qnum b { font-size: 3rem; }
+  .map { grid-column: 1 / -1; grid-template-columns: repeat(10, 1fr); gap: 5px; order: 3; }
+  .mc { font-size: .55rem; }
+  .sts { grid-column: 1 / -1; order: 4; }
+  .tpill { grid-column: 1; }
+  .qmain { padding: 18px; }
+  .fb { grid-template-columns: 58px 1fr; }
+  .lesson { padding: 16px; }
+  .coach { grid-template-columns: 54px 1fr; }
+}
+@media (max-width: 480px) { .btn { padding: 13px 14px 13px 18px; } .hero { border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  #app > *, .rise, .say, .oc, .btn.pulse, .gota-big.boing, .talk, .tip, .fb, .mc, .opt.ok, .opt.bad, .mc.cur, .st.hot .di, .cf { animation: none !important; }
+  .cf { display: none; }
+  .tv, .dot, .o2, .dv1, .dv2, .trav { animation: none !important; }
+  .oc { display: none; }
+}
+</style>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z"/></svg></span>
+      PARCIALITO
+    </div>
+    <div class="tools">
+      <span class="tag">Fisiologia · Sangue</span>
+      <button class="snd" id="snd" type="button" aria-pressed="true"></button>
+    </div>
+  </div>
+  <main id="app" aria-live="polite"></main>
+  <p class="hint">Teclas A, B, C e D respondem · Enter avança · setas passam as aulas · progresso salvo neste navegador</p>
+</div>
+
+<script>
+/* ---------- dados ---------- */
+const TOP = {
+  comp: { n: "Composição", c: "#0d9fe9" }, eri: { n: "Eritrócitos", c: "#d61f3e" }, leu: { n: "Leucócitos", c: "#8b5cf6" },
+  plq: { n: "Plaquetas", c: "#f59e0b" }, coa: { n: "Coagulação", c: "#14b8a6" }, gru: { n: "Grupos sanguíneos", c: "#ec4899" }
+};
+const Q = [
+  { t: "comp", q: "Em uma amostra de sangue centrifugada, o plasma corresponde a aproximadamente quanto do volume?", o: ["Cerca de 25%", "Cerca de 45%", "Cerca de 55%", "Cerca de 85%"], a: 2,
+    e: "O plasma ocupa cerca de 55% do volume. Os outros 45% são as hemácias (hematócrito), com uma camada finíssima de leucócitos e plaquetas entre eles." },
+  { t: "comp", q: "Qual proteína plasmática é a mais abundante e a principal responsável pela pressão oncótica?", o: ["Fibrinogênio", "Albumina", "Globulina gama", "Transferrina"], a: 1,
+    e: "A albumina (cerca de 60% das proteínas do plasma) puxa água para dentro dos capilares. Quando falta, a água escapa para o tecido e surge edema." },
+  { t: "eri", q: "Qual hormônio estimula a produção de hemácias e onde ele é produzido principalmente?", o: ["Trombopoetina, no fígado", "Eritropoetina, nos rins", "Eritropoetina, no baço", "Aldosterona, nas suprarrenais"], a: 1,
+    e: "Os rins detectam a hipóxia e liberam eritropoetina (EPO), que manda a medula óssea produzir mais hemácias." },
+  { t: "eri", q: "Qual é a vida média de uma hemácia e onde ela é principalmente destruída?", o: ["7 dias, no fígado", "120 dias, nos rins", "30 dias, na medula óssea", "120 dias, no baço"], a: 3,
+    e: "As hemácias vivem cerca de 120 dias. Quando envelhecem, macrófagos do baço (e do fígado) as fagocitam." },
+  { t: "eri", q: "A molécula de hemoglobina adulta normal (HbA) é formada por:", o: ["Quatro cadeias de globina, cada uma com um grupo heme", "Duas cadeias de globina e um grupo heme", "Uma cadeia de globina e quatro grupos heme", "Quatro cadeias de globina e um único grupo heme"], a: 0,
+    e: "A HbA tem 4 cadeias (2 α e 2 β). Cada uma abriga um heme com Fe²⁺, então a molécula liga até 4 O₂." },
+  { t: "eri", q: "Como o ferro circula no plasma?", o: ["Livre, dissolvido", "Ligado à ferritina", "Ligado apenas à albumina", "Ligado à transferrina"], a: 3,
+    e: "A transferrina leva o ferro pelo plasma até a medula e outros tecidos. A ferritina é a forma de estoque, sobretudo no fígado." },
+  { t: "eri", q: "Qual produto da degradação do heme, em excesso, causa icterícia?", o: ["Biliverdina", "Ferritina", "Bilirrubina", "Hemossiderina"], a: 2,
+    e: "O heme vira biliverdina e depois bilirrubina. Ela é conjugada no fígado e sai na bile; se acumula, pele e olhos ficam amarelados." },
+  { t: "eri", q: "A deficiência de vitamina B12 ou de ácido fólico causa anemia megaloblástica porque:", o: ["Impede a produção de eritropoetina", "Prejudica a síntese de DNA e atrasa a divisão dos precursores", "Aumenta a destruição de hemácias no baço", "Reduz a absorção de ferro"], a: 1,
+    e: "Sem B12 ou folato, a síntese de DNA fica lenta: o precursor cresce, mas não divide. Resultam hemácias grandes (macrocíticas) e em menor número." },
+  { t: "leu", q: "Qual é o leucócito mais abundante no sangue de um adulto?", o: ["Linfócito", "Eosinófilo", "Monócito", "Neutrófilo"], a: 3,
+    e: "Os neutrófilos são 50 a 70% dos leucócitos e chegam primeiro às infecções bacterianas. A ordem decrescente é neutrófilos, linfócitos, monócitos, eosinófilos e basófilos." },
+  { t: "leu", q: "Qual leucócito aumenta tipicamente nas infecções por helmintos e nas reações alérgicas?", o: ["Eosinófilo", "Neutrófilo", "Monócito", "Linfócito B"], a: 0,
+    e: "Os eosinófilos têm grânulos que liberam substâncias tóxicas contra parasitas grandes e participam das respostas alérgicas." },
+  { t: "plq", q: "De qual célula as plaquetas se originam?", o: ["Megacariócitos", "Eritroblastos", "Monócitos", "Mieloblastos"], a: 0,
+    e: "Megacariócitos da medula óssea, estimulados pela trombopoetina, se fragmentam em milhares de plaquetas (sem núcleo, com vida de 8 a 10 dias)." },
+  { t: "plq", q: "Qual é a ordem correta dos eventos da hemostasia após a lesão de um vaso?", o: ["Tampão plaquetário, vasoconstrição, coagulação", "Coagulação, tampão plaquetário, vasoconstrição", "Vasoconstrição, tampão plaquetário, coagulação", "Vasoconstrição, coagulação, tampão plaquetário"], a: 2,
+    e: "Primeiro o vaso se contrai e reduz o fluxo. Depois as plaquetas formam o tampão (hemostasia primária) e por fim a cascata forma a rede de fibrina (hemostasia secundária)." },
+  { t: "plq", q: "Qual proteína faz a ponte entre o colágeno exposto e as plaquetas, permitindo a adesão?", o: ["Fator de von Willebrand", "Fibrinogênio", "Albumina", "Antitrombina"], a: 0,
+    e: "O fator de von Willebrand (vWF) se liga ao colágeno subendotelial e ao receptor GPIb da plaqueta, prendendo-a à parede do vaso." },
+  { t: "plq", q: "A aspirina reduz a agregação plaquetária porque bloqueia a síntese de:", o: ["Fibrinogênio", "Trombina", "Tromboxano A₂", "Plasmina"], a: 2,
+    e: "A aspirina inibe de forma irreversível a COX-1 da plaqueta. Sem tromboxano A₂, ela recruta menos plaquetas vizinhas para o tampão." },
+  { t: "coa", q: "O tempo de protrombina (TP/INR) avalia principalmente qual via da coagulação?", o: ["Via intrínseca", "Adesão plaquetária", "Via extrínseca", "Fibrinólise"], a: 2,
+    e: "O TP testa a via extrínseca (fator tecidual e fator VII) e a via comum. A via intrínseca é avaliada pelo TTPa." },
+  { t: "coa", q: "Quais fatores da coagulação dependem de vitamina K?", o: ["I, V, VIII e XIII", "XI, XII, XIII e I", "III, IV, V e VI", "II, VII, IX e X"], a: 3,
+    e: "Os fatores II, VII, IX e X (além das proteínas C e S) precisam de vitamina K para ficar ativos. A varfarina bloqueia esse passo." },
+  { t: "coa", q: "Qual é a principal ação da trombina na coagulação?", o: ["Converter fibrinogênio em fibrina", "Ativar o plasminogênio", "Inativar o fator Xa", "Destruir a fibrina"], a: 0,
+    e: "A trombina corta o fibrinogênio em monômeros de fibrina, que polimerizam e são reforçados pelo fator XIII, formando o coágulo estável." },
+  { t: "coa", q: "Qual enzima degrada a fibrina durante a fibrinólise?", o: ["Trombina", "Plasmina", "Antitrombina", "Tromboplastina"], a: 1,
+    e: "O ativador tecidual do plasminogênio (t-PA) transforma plasminogênio em plasmina, que quebra a fibrina e libera fragmentos como o D-dímero." },
+  { t: "coa", q: "A heparina age principalmente:", o: ["Bloqueando a COX-1 das plaquetas", "Inibindo a vitamina K", "Potencializando a antitrombina III", "Ativando o plasminogênio"], a: 2,
+    e: "A heparina potencializa a antitrombina III (cerca de mil vezes), que inativa a trombina e o fator Xa." },
+  { t: "gru", q: "Por que uma pessoa do grupo AB pode receber hemácias de qualquer grupo ABO?", o: ["Não tem anticorpos anti-A nem anti-B no plasma", "Tem os dois anticorpos, anti-A e anti-B", "Não tem antígenos A nem B nas hemácias", "Tem anticorpos anti-O no plasma"], a: 0,
+    e: "O plasma tem anticorpos contra os antígenos que a pessoa não possui. O grupo AB tem A e B nas hemácias e nenhum anticorpo, então não ataca as hemácias recebidas. O grupo O é o doador universal." }
+];
+
+/* ---------- utilidades ---------- */
+const app = document.getElementById("app");
+const L = ["A", "B", "C", "D"];
+const pad = n => String(n).padStart(2, "0");
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const DROP = '<svg class="di" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z" fill="currentColor"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const XX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const btn = (label, id, cls = "") => `<button class="btn ${cls}" id="${id}" type="button">${label}<span class="ar" aria-hidden="true">${ARR}</span></button>`;
+
+/* ---------- som ---------- */
+let AC = null, muted = false;
+try { muted = localStorage.getItem("parcialito-som") === "off"; } catch (e) {}
+function audio() {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; }
+}
+function tone(f, at, dur, type = "sine", vol = .14, to) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+function sfx(n) {
+  if (muted) return;
+  if (n === "start") [523, 659, 784, 1047].forEach((f, k) => tone(f, k * .09, .22, "triangle"));
+  if (n === "ok") { tone(784, 0, .16, "triangle"); tone(1175, .1, .26, "triangle"); }
+  if (n === "streak") [784, 988, 1175, 1568].forEach((f, k) => tone(f, k * .07, .2, "triangle", .12));
+  if (n === "bad") tone(260, 0, .32, "sawtooth", .08, 150);
+  if (n === "click") tone(660, 0, .07, "square", .05);
+  if (n === "drop") tone(900, 0, .22, "sine", .16, 260);
+  if (n === "done") [523, 659, 784, 659, 784, 1047, 1319].forEach((f, k) => tone(f, k * .11, .3, "triangle"));
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
+function setSnd() {
+  const b = document.getElementById("snd");
+  b.innerHTML = SPK + (muted ? "Som desligado" : "Som ligado");
+  b.setAttribute("aria-pressed", String(!muted));
+  const w = b.querySelector(".w"); if (w && muted) w.style.display = "none";
+}
+document.getElementById("snd").addEventListener("click", () => {
+  muted = !muted;
+  try { localStorage.setItem("parcialito-som", muted ? "off" : "on"); } catch (e) {}
+  setSnd(); sfx("click");
+});
+setSnd();
+
+function confetti() {
+  const cols = ["#d61f3e", "#16a672", "#ffc83d", "#0d9fe9", "#8b5cf6"];
+  for (let k = 0; k < 44; k++) {
+    const s = document.createElement("i"); s.className = "cf";
+    s.style.cssText = `left:${Math.random() * 100}%;background:${cols[k % 5]};--dx:${(Math.random() * 180 - 90) | 0}px;--r:${(Math.random() * 720) | 0}deg;animation-delay:${(Math.random() * .5).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.5).toFixed(2)}s`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 4200);
+  }
+}
+
+/* ---------- microscopia procedural (fundos) ---------- */
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const SPR = {};
+function spr(kind, S, blur) {
+  const key = kind + "|" + S + "|" + blur; if (SPR[key]) return SPR[key];
+  const pad = Math.ceil(blur * 3 + S * .14 + 4), W = Math.ceil(S + pad * 2), R = mulberry(S * 7 + blur);
+  const c = document.createElement("canvas"); c.width = c.height = W;
+  const x = c.getContext("2d"); x.translate(W / 2, W / 2);
+  if (blur && "filter" in x) x.filter = "blur(" + blur + "px)";
+  const r = S / 2;
+  const rg = (x0, y0, r0, x1, y1, r1, st) => { const g = x.createRadialGradient(x0, y0, r0, x1, y1, r1); st.forEach(s => g.addColorStop(s[0], s[1])); return g; };
+  const disc = (cx, cy, rad, fill) => { x.fillStyle = fill; x.beginPath(); x.arc(cx, cy, rad, 0, 6.3); x.fill(); };
+  if (kind === "rbc") {
+    x.shadowColor = "rgba(90,0,25,.4)"; x.shadowBlur = r * .3; x.shadowOffsetY = r * .08;
+    disc(0, 0, r, rg(0, 0, r * .05, 0, 0, r, [[0, "#f7b9a9"], [.32, "#ee7a69"], [.72, "#cb3a37"], [1, "#8c1a22"]]));
+    x.shadowColor = "transparent";
+    disc(0, 0, r, rg(-r * .38, -r * .42, r * .04, -r * .38, -r * .42, r * .85, [[0, "rgba(255,255,255,.38)"], [1, "rgba(255,255,255,0)"]]));
+    disc(0, 0, r * .46, rg(0, 0, 0, 0, 0, r * .46, [[0, "rgba(255,226,212,.6)"], [1, "rgba(255,226,212,0)"]]));
+  } else if (kind === "plt") {
+    x.shadowColor = "rgba(60,20,90,.35)"; x.shadowBlur = r * .4;
+    for (let k = 0; k < 5; k++) { const a = k * 1.26 + R(); x.save(); x.translate(Math.cos(a) * r * .32, Math.sin(a) * r * .32); x.rotate(a); x.scale(1, .72); disc(0, 0, r * .56, rg(0, 0, 0, 0, 0, r * .56, [[0, "#d9c0ee"], [1, "#a47bd0"]])); x.restore(); }
+    x.shadowColor = "transparent";
+    for (let k = 0; k < 9; k++) disc((R() - .5) * r * 1.1, (R() - .5) * r * 1.1, Math.max(.8, r * .1), "rgba(88,40,140,.7)");
+  } else {
+    disc(0, 0, r, rg(0, 0, r * .2, 0, 0, r, [[0, "#f0e6f8"], [.7, "#cdb8e4"], [1, "#a68bc8"]]));
+    for (let k = 0; k < 38; k++) { const a = R() * 6.3, d = Math.sqrt(R()) * r * .92; disc(Math.cos(a) * d, Math.sin(a) * d, Math.max(.9, r * .035), "rgba(160,90,170,.5)"); }
+    [[-.2, -.12], [.2, -.2], [.02, .24]].forEach(p => disc(p[0] * r, p[1] * r, r * .36, rg(p[0] * r - r * .08, p[1] * r - r * .1, r * .02, p[0] * r, p[1] * r, r * .36, [[0, "#6b4aa8"], [1, "#2d1a5c"]])));
+    for (let k = 0; k < 16; k++) disc((R() - .5) * r * .7, (R() - .5) * r * .6, Math.max(.7, r * .03), "rgba(255,255,255,.18)");
+  }
+  return SPR[key] = c;
+}
+let NOISE = null;
+function noiseTile() {
+  if (NOISE) return NOISE;
+  const c = document.createElement("canvas"); c.width = c.height = 96;
+  const x = c.getContext("2d"), d = x.createImageData(96, 96), R = mulberry(5);
+  for (let k = 0; k < d.data.length; k += 4) { const v = R() * 255; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255; }
+  x.putImageData(d, 0, 0); return NOISE = c;
+}
+function Micro(cv, o = {}) {
+  const still = o.animate === false || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 1.5);
+  let W = 0, H = 0, cells = [], blots = [], raf = 0, last = 0, dead = false;
+  function build() {
+    const R = mulberry(o.seed || 11), k = Math.max(.7, Math.min(1.15, W / 900));
+    const n = Math.max(10, Math.min(o.max || 60, Math.round(W * H / (o.dens || 16000))));
+    cells = []; blots = [];
+    for (let i = 0; i < n; i++) {
+      const z = R(), roll = R(), kind = roll < .05 ? "wbc" : roll < .22 ? "plt" : "rbc";
+      const blur = z < .22 ? 2 : z > .82 ? 3.5 : 0;
+      const S = kind === "rbc" ? Math.round((26 + z * 34) * k / 4) * 4 : kind === "wbc" ? Math.round((70 + z * 50) * k / 8) * 8 : Math.round((10 + z * 12) * k / 2) * 2;
+      cells.push({ x: R() * W, y: R() * H, z, im: spr(kind, S, blur), rot: R() * 6.3, vr: (R() - .5) * .3, vx: -(5 + z * 16) * (o.speed || 1) * (.6 + R() * .8), vy: (R() - .5) * 4, tilt: kind === "rbc" ? .6 + R() * .4 : 1 });
+    }
+    cells.sort((a, b) => a.z - b.z);
+    for (let i = 0; i < 6; i++) blots.push({ x: R() * W, y: R() * H, r: 120 + R() * 220 });
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#f6dccb"); g.addColorStop(.55, "#efc3b0"); g.addColorStop(1, "#e3a99b");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    blots.forEach(b => { const gg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r); gg.addColorStop(0, "rgba(255,244,230,.4)"); gg.addColorStop(1, "rgba(255,244,230,0)"); ctx.fillStyle = gg; ctx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); });
+    for (const c of cells) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); if (c.tilt < 1) ctx.scale(1, c.tilt); ctx.drawImage(c.im, -c.im.width / 2, -c.im.width / 2); ctx.restore(); }
+    const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .25, W / 2, H / 2, Math.max(W, H) * .75);
+    v.addColorStop(0, "rgba(60,10,20,0)"); v.addColorStop(1, "rgba(60,10,20,.32)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = .07; ctx.fillStyle = ctx.createPattern(noiseTile(), "repeat"); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+    if (!w || !h) return false;
+    if (w !== W || h !== H) { W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); build(); }
+    return true;
+  }
+  function frame(t) {
+    if (dead || !cv.isConnected) { dead = true; return; }
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    for (const c of cells) {
+      c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt;
+      const m = c.im.width; if (c.x < -m) c.x = W + m / 2; if (c.y < -m) c.y = H + m / 2; if (c.y > H + m) c.y = -m / 2;
+    }
+    draw(); raf = requestAnimationFrame(frame);
+  }
+  const api = { stop() { dead = true; cancelAnimationFrame(raf); }, redraw() { if (size()) draw(); } };
+  if (size()) { draw(); if (!still) raf = requestAnimationFrame(frame); }
+  return api;
+}
+let bgM = null, heroM = null;
+function paintBg() { try { bgM = bgM || Micro(document.getElementById("bg"), { animate: false, dens: 9000, max: 110, seed: 3 }); bgM.redraw(); } catch (e) {} }
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(paintBg, 220); });
+function stopHero() { if (heroM) { heroM.stop(); heroM = null; } }
+
+/* ---------- mascote Gotinha ---------- */
+let GID = 0;
+function gota(mood = "idle") {
+  const id = "gg" + (++GID);
+  const mouth = { idle: '<path d="M50 100 Q60 108 70 100" stroke="#5a0b1c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    happy: '<path d="M45 96 Q60 118 75 96 Z" fill="#5a0b1c"/><path d="M52 106 Q60 112 68 106" fill="#ff8a9d"/>',
+    sad: '<path d="M49 108 Q60 96 71 108" stroke="#5a0b1c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    wow: '<ellipse cx="60" cy="102" rx="7" ry="9" fill="#5a0b1c"/>' }[mood];
+  const brows = mood === "sad" ? '<path d="M34 62 L52 68 M86 62 L68 68" stroke="#5a0b1c" stroke-width="3.5" stroke-linecap="round"/>' : "";
+  const tear = mood === "sad" ? '<path d="M82 92 q4 8 0 12 q-5 -4 0 -12z" fill="#8fd8ff"/>' : "";
+  return `<svg viewBox="0 0 120 142" role="img" aria-label="Gotinha, a mascote"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b81"/><stop offset="1" stop-color="#c4152f"/></linearGradient></defs>
+  <path d="M60 6 C60 6 12 64 12 96 C12 122 33 136 60 136 C87 136 108 122 108 96 C108 64 60 6 60 6Z" fill="url(#${id})" stroke="#8e1228" stroke-width="3"/>
+  <path d="M33 96 C30 82 36 68 45 57" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g style="transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite"><circle cx="45" cy="80" r="10" fill="#fff"/><circle cx="75" cy="80" r="10" fill="#fff"/><circle cx="${mood === "sad" ? 46 : 47}" cy="${mood === "sad" ? 84 : 82}" r="5" fill="#14243a"/><circle cx="${mood === "sad" ? 74 : 77}" cy="${mood === "sad" ? 84 : 82}" r="5" fill="#14243a"/><circle cx="49" cy="79" r="1.8" fill="#fff"/><circle cx="79" cy="79" r="1.8" fill="#fff"/></g>
+  ${brows}<ellipse cx="34" cy="100" rx="8" ry="5" fill="#ff9fb2" opacity=".75"/><ellipse cx="86" cy="100" rx="8" ry="5" fill="#ff9fb2" opacity=".75"/>${mouth}${tear}</svg>`;
+}
+
+/* ---------- cenas animadas das aulas ---------- */
+const T = (x, y, s, c = "", a = "middle") => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const SV = (vb, b) => `<svg class="sv" viewBox="${vb}" role="img" aria-label="Animação explicativa">${b}</svg>`;
+let _id = 0;
+const pill = (cx, cy, s, fill, st, txt = "#fff") => `<g class="tv" style="${st}"><rect x="${cx - 20}" y="${cy - 10}" width="40" height="20" rx="10" fill="${fill}"/>${T(cx, cy + 3.5, s, "pl on", "middle").replace('class="pl on"', `class="pl" style="fill:${txt}"`)}</g>`;
+
+const SC = {
+  tube: o => {
+    const lv = o.lv | 0, id = "tc" + (++_id), p = "M122 22 H198 V170 A38 38 0 0 1 122 170 Z";
+    return SV("0 0 320 240", `
+      <defs><clipPath id="${id}"><path d="${p}"/></clipPath></defs>
+      <g clip-path="url(#${id})">
+        <rect x="122" y="52" width="76" height="86" fill="#ffd58a"/>
+        <rect x="122" y="138" width="76" height="5" fill="#f5f1e8"/>
+        <rect class="settle" x="122" y="143" width="76" height="70" fill="#c92f3b"/>
+        <rect class="unmix" x="122" y="52" width="76" height="161" fill="#d9707a"/>
+      </g>
+      <path d="${p}" fill="none" stroke="#14243a" stroke-width="4" stroke-linejoin="round"/><rect x="116" y="14" width="88" height="10" rx="5" fill="#14243a"/>
+      ${lv === 0 ? `<g transform="translate(262 70)"><circle r="30" fill="#dcf0fc" stroke="#14243a" stroke-width="3"/><g class="spin"><path class="ln" d="M-20 0H20M0 -20V20"/></g><circle r="5" fill="#14243a"/></g>${T(262, 118, "centrífuga", "mut")}${T(160, 232, "centrifugar separa o sangue por densidade", "mut")}` : ""}
+      ${lv >= 1 ? `${T(108, 92, "plasma", "mut", "end")}${T(108, 112, "≈ 55%", "big", "end")}${T(214, 178, "hemácias", "mut", "start")}${T(214, 198, "≈ 45%", "big", "start")}${T(160, 232, "o hematócrito é a fração das hemácias", "mut")}` : ""}
+      ${lv >= 2 ? `<path class="ln" style="stroke-width:2" d="M204 141 H212"/>${T(216, 136, "leucócitos +", "mut", "start")}${T(216, 148, "plaquetas (&lt;1%)", "mut", "start")}` : ""}`);
+  },
+  capil: o => {
+    const low = o.mode === "low", w = o.w | 0;
+    const al = [[50, 124], [92, 134], [128, 114], [168, 130], [204, 116], [244, 132], [276, 120], [150, 140]].filter((_, k) => !low || k === 0 || k === 5);
+    const dr = [70, 130, 190, 250];
+    return SV("0 0 320 240", `
+      <rect class="${low ? "pulse2" : ""}" x="20" y="14" width="280" height="62" rx="16" fill="#dcf0fc"/>${T(160, 34, "TECIDO", "lb")}
+      <rect x="20" y="96" width="280" height="60" rx="30" fill="#fde3e8" stroke="#d61f3e" stroke-width="3"/>${T(160, 172, "capilar", "mut")}
+      ${al.map((p, k) => `<circle class="alb" style="animation-delay:${k * .3}s" cx="${p[0]}" cy="${p[1]}" r="9" fill="#0d9fe9" stroke="#0a74ab" stroke-width="2"/>`).join("")}
+      ${w ? dr.map((x, k) => low ? `<circle class="dot" style="--y:-60px;--d:${k * .5}s" cx="${x}" cy="118" r="5" fill="#5ec8ff"/>` : `<circle class="dot" style="--y:56px;--d:${k * .5}s" cx="${x}" cy="48" r="5" fill="#5ec8ff"/>`).join("") : ""}
+      <circle cx="40" cy="214" r="7" fill="#0d9fe9"/>${T(52, 218, "albumina", "mut", "start")}<circle cx="136" cy="214" r="5" fill="#5ec8ff"/>${T(146, 218, "água", "mut", "start")}
+      ${T(300, 218, low ? "edema: água escapa" : w ? "pressão oncótica" : "proteína grande", low ? "bd" : "big", "end")}`);
+  },
+  life: o => {
+    const h = o.hl, c = k => h === k ? "hl" : "mut";
+    return SV("0 0 320 240", `
+      <path class="ln" d="M44 120 H282" stroke-dasharray="4 5" opacity=".5"/>
+      <circle cx="40" cy="120" r="24" fill="#dcf0fc" stroke="#14243a" stroke-width="3"/><circle cx="40" cy="120" r="9" fill="#8b5cf6" opacity=".5"/>
+      <circle cx="286" cy="120" r="28" fill="#e6d9f5" stroke="#6d3d9c" stroke-width="3"/><circle cx="294" cy="114" r="9" fill="#6d3d9c"/>
+      <circle class="trip" cx="40" cy="120" r="11" fill="#e8505b"/>
+      ${T(40, 164, "medula", c("birth"))}${T(286, 168, "baço", c("end"))}${T(163, 108, "circula ≈ 120 dias", c("life"))}
+      ${T(40, 92, "dia 0", "mono mut")}${T(286, 90, "dia 120", "mono mut")}
+      ${T(160, 224, h === "birth" ? "nasce sem núcleo: só hemoglobina" : h === "life" ? "sem núcleo, não se repara e envelhece" : "macrófago fagocita e recicla o ferro", "big")}`);
+  },
+  hb: o => {
+    const lv = o.lv | 0, ch = [[116, 84, "α", "#0d9fe9"], [194, 84, "β", "#14b8a6"], [116, 160, "β", "#14b8a6"], [194, 160, "α", "#0d9fe9"]];
+    return SV("0 0 320 240", ch.map((c, k) => `<circle cx="${c[0]}" cy="${c[1]}" r="37" fill="${c[3]}" opacity=".92" stroke="#fff" stroke-width="3"/>${T(c[0] - 20, c[1] - 14, c[2], "on big")}
+      <g class="${lv === 1 ? "pulse2" : ""}"><rect x="${c[0] - 10}" y="${c[1] - 6}" width="20" height="20" rx="6" fill="#d61f3e" stroke="#fff" stroke-width="2"/>${T(c[0], c[1] + 8, "Fe", "pl on")}</g>
+      ${lv === 2 ? `<g class="o2" style="--d:${k * .6}s;--x:${c[0] < 150 ? -46 : 46}px;--y:-20px"><rect x="${c[0] - 12}" y="${c[1] - 34}" width="24" height="15" rx="7.5" fill="#fff" stroke="#14243a" stroke-width="2"/>${T(c[0], c[1] - 23, "O₂", "pl")}</g>` : ""}`).join("")
+      + (lv === 0 ? T(160, 230, "2 cadeias α + 2 cadeias β", "big") : lv === 1 ? T(160, 230, "cada cadeia guarda um heme com Fe²⁺", "big") : T(160, 230, "1 heme liga 1 O₂: até 4 por molécula", "big")));
+  },
+  div: o => {
+    const h = o.hl;
+    return SV("0 0 320 240", `
+      <g class="dv0"><circle cx="82" cy="104" r="28" fill="#dcf0fc" stroke="#0d9fe9" stroke-width="3"/><circle cx="82" cy="104" r="10" fill="#6d3d9c"/></g>
+      <g class="dv1"><circle cx="82" cy="104" r="19" fill="#dcf0fc" stroke="#0d9fe9" stroke-width="3"/><circle cx="82" cy="104" r="7" fill="#6d3d9c"/></g>
+      <g class="dv2"><circle cx="82" cy="104" r="19" fill="#dcf0fc" stroke="#0d9fe9" stroke-width="3"/><circle cx="82" cy="104" r="7" fill="#6d3d9c"/></g>
+      <g class="dg"><circle cx="240" cy="104" r="28" fill="#fde3e8" stroke="#d61f3e" stroke-width="3"/><circle cx="240" cy="104" r="10" fill="#6d3d9c" opacity=".7"/></g>
+      ${T(240, 108, "DNA?", "mono bd")}
+      ${T(82, 168, "precursor normal", h === "n" ? "hl" : "mut")}${T(240, 178, "sem B12 ou folato", h === "d" ? "hl" : "mut")}
+      ${h === "r" ? `<g class="rise">${[0, 1, 2, 3].map(k => `<circle cx="${40 + k * 22}" cy="206" r="8" fill="#e8505b"/>`).join("")}${[0, 1].map(k => `<circle cx="${214 + k * 40}" cy="206" r="15" fill="#e8505b"/>`).join("")}${T(82, 232, "muitas e pequenas", "mut")}${T(240, 232, "poucas e grandes", "bd")}</g>` : T(160, 228, h === "n" ? "copia o DNA e divide" : "cresce, mas não consegue dividir", "big")}`);
+  },
+  bars: o => {
+    const rows = [["Neutrófilos", 60, "#0d9fe9"], ["Linfócitos", 30, "#14b8a6"], ["Monócitos", 6, "#8b5cf6"], ["Eosinófilos", 3, "#f59e0b"], ["Basófilos", 1, "#4f46e5"]];
+    return SV("0 0 320 240", rows.map((r, k) => {
+      const y = 18 + k * 40, w = Math.max(6, r[1] / 70 * 190), on = o.hl === k;
+      return T(10, y + 15, r[0], on ? "hl" : "", "start") + `<rect x="100" y="${y}" width="200" height="22" rx="11" fill="#e6eff7"/><rect class="bx" style="--d:${k * .2}s" x="100" y="${y}" width="${w}" height="22" rx="11" fill="${r[2]}" ${on ? 'stroke="#ffc83d" stroke-width="3"' : ""}/>` + T(106 + w, y + 16, r[1] + "%", on ? "hl" : "mut", "start");
+    }).join("") + T(160, 232, o.hl === 0 ? "NLMEB" : "5 tipos, proporções diferentes", o.hl === 0 ? "big" : "mut"));
+  },
+  defense: o => {
+    const inv = o.inv, gr = [[-14, -18], [10, -22], [-22, 4], [18, 8], [-6, 22], [8, -2], [-4, -6], [22, -10]];
+    return SV("0 0 320 240", `
+      <g class="lunge"><circle cx="82" cy="116" r="40" fill="#f7d9e4" stroke="#c9739b" stroke-width="3"/>
+        <ellipse cx="70" cy="110" rx="13" ry="10" fill="#5b4bb7"/><ellipse cx="94" cy="124" rx="13" ry="10" fill="#5b4bb7"/>
+        ${gr.map(p => `<circle cx="${82 + p[0] * 1.2}" cy="${116 + p[1] * 1.2}" r="3.6" fill="#ff8a3d"/>`).join("")}</g>
+      ${inv === "worm" ? `<g class="wig"><path d="M196 116 q15 -28 30 0 t30 0 t30 0" fill="none" stroke="#8a6d3b" stroke-width="13" stroke-linecap="round"/><circle cx="288" cy="116" r="2.5" fill="#fff"/></g>` : ""}
+      ${inv === "pollen" ? [[230, 100], [262, 128], [244, 150]].map(p => `<circle class="spin" cx="${p[0]}" cy="${p[1]}" r="11" fill="#ffd54a" stroke="#c99a00" stroke-width="3" stroke-dasharray="2 3"/>`).join("") : ""}
+      ${inv ? [0, 1, 2].map(k => `<circle class="tv" style="--x:${70 + k * 8}px;--y:${(k - 1) * 12}px;--d:${k * .35 + .4}s" cx="124" cy="116" r="4" fill="#ff8a3d"/>`).join("") : ""}
+      ${T(82, 176, "eosinófilo", "mut")}${inv ? T(250, 176, inv === "worm" ? "helminto (verme)" : "alérgeno", "mut") : ""}
+      ${T(160, 224, !inv ? "grânulos laranja e núcleo bilobado" : inv === "worm" ? "solta o conteúdo dos grânulos no parasita" : "participa das reações alérgicas", "big")}`);
+  },
+  mk: o => {
+    const lv = o.lv | 0;
+    return SV("0 0 320 240", `
+      <circle class="pulse2" cx="130" cy="112" r="74" fill="#e6d9f5" stroke="#8b5cf6" stroke-width="3"/>
+      ${[[112, 98], [146, 92], [128, 130]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="#6d3d9c"/>`).join("")}
+      ${[[84, 70], [168, 150], [100, 160], [176, 76], [70, 120], [186, 118]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#a47bd0"/>`).join("")}
+      ${lv >= 1 ? `${pill(24, 112, "TPO", "#f59e0b", "--x:50px;--y:0px;--d:0s", "#3b2a00")}` : ""}
+      ${lv >= 2 ? [0, 1, 2, 3, 4].map(k => `<circle class="tv" style="--x:${86 + k * 6}px;--y:${(k - 2) * 26}px;--d:${k * .5}s" cx="204" cy="112" r="7" fill="#c4a3e6" stroke="#8b5cf6" stroke-width="2"/>`).join("") + T(290, 112, "plaquetas", "mut", "end") : ""}
+      ${T(130, 208, "megacariócito (medula óssea)", "mut")}
+      ${T(160, 230, lv === 0 ? "célula gigante, núcleo com vários lóbulos" : lv === 1 ? "a trombopoetina estimula a célula" : "pedaços sem núcleo, vida de 8 a 10 dias", "big")}`);
+  },
+  adh: o => {
+    const lv = o.lv | 0;
+    return SV("0 0 320 240", `
+      <rect x="8" y="172" width="126" height="38" rx="10" fill="#f2c4c4"/><rect x="186" y="172" width="126" height="38" rx="10" fill="#f2c4c4"/>
+      <path d="M138 180 q9 -9 18 0 t18 0 M138 192 q9 -9 18 0 t18 0 M138 204 q9 -9 18 0 t18 0" fill="none" stroke="#b98f50" stroke-width="3.5" stroke-linecap="round"/>
+      ${T(160, 228, "colágeno exposto", "mut")}
+      ${[0, 1.7].map(d => `<circle class="pass" style="--d:${d}s" cx="160" cy="112" r="8" fill="#c4a3e6" stroke="#8b5cf6" stroke-width="2"/>`).join("")}
+      <path class="ln flow" style="stroke:#d61f3e;stroke-width:3" d="M20 88 H300" opacity=".5"/>${T(300, 78, "fluxo de sangue", "mut", "end")}
+      ${lv >= 1 ? `<path class="ln pulse2" style="stroke:#0d9fe9;stroke-width:3" d="M160 172 l-5 -6 l10 -6 l-10 -6 l10 -6 l-5 -6"/>${T(190, 154, "vWF", "big", "start")}` : ""}
+      <circle class="${lv >= 2 ? "land" : ""}" cx="160" cy="158" r="9" fill="#c4a3e6" stroke="#8b5cf6" stroke-width="2" ${lv >= 2 ? "" : 'opacity="0"'}/>
+      ${lv >= 2 ? T(130, 142, "GPIb", "big", "end") : ""}
+      ${T(160, 22, lv === 0 ? "o endotélio rompeu" : lv === 1 ? "o vWF gruda no colágeno" : "a plaqueta se encaixa e se achata", "big")}`);
+  },
+  casc: o => {
+    const hl = o.hl, on = g => hl === "all" || hl === g;
+    const node = (x, y, w, s, g) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="9" fill="${on(g) ? "#dcf0fc" : "#ffffff"}" stroke="${on(g) ? "#0d9fe9" : "#d9e6f1"}" stroke-width="2.5"/>${T(x + w / 2, y + 17, s, on(g) ? "" : "mut")}`;
+    const arr = (d, g) => `<path d="${d}" class="${on(g) ? "ln flow" : "ln"}" style="stroke:${on(g) ? "#0d9fe9" : "#d9e6f1"};stroke-width:2.5"/>`;
+    return SV("0 0 320 250", `
+      ${T(62, 14, "VIA INTRÍNSECA", "lb")}${T(258, 14, "VIA EXTRÍNSECA", "lb")}
+      ${node(14, 24, 96, "XII", "int")}${node(14, 60, 96, "XI", "int")}${node(14, 96, 96, "IX + VIII", "int")}
+      ${node(210, 42, 96, "Fator tecidual", "ext")}${node(210, 78, 96, "VII → VIIa", "ext")}
+      ${arr("M62 50 V60", "int")}${arr("M62 86 V96", "int")}${arr("M258 68 V78", "ext")}
+      ${arr("M62 122 L62 132 L116 144", "int")}${arr("M258 104 L258 132 L204 144", "ext")}
+      ${T(62, 140, "mede: TTPa", "mono mut")}${T(258, 140, "mede: TP", "mono mut")}
+      ${node(100, 146, 120, "X → Xa (+ Va)", "com")}${node(80, 184, 160, "Protrombina → Trombina", "com")}${node(80, 220, 160, "Fibrinogênio → Fibrina", "com")}
+      ${arr("M160 172 V184", "com")}${arr("M160 210 V220", "com")}`);
+  },
+  vitk: o => {
+    const m = o.mode, fs = ["II", "VII", "IX", "X"];
+    return SV("0 0 320 240", fs.map((f, k) => {
+      const x = 22 + k * 72, act = m === "on";
+      return `<rect class="${act ? "pulse2" : ""}" x="${x}" y="92" width="62" height="62" rx="16" fill="${act ? "#0d9fe9" : "#e6eff7"}" stroke="${m === "warf" ? "#d61f3e" : act ? "#0a74ab" : "#c9d8e6"}" stroke-width="3" ${m === "warf" ? 'stroke-dasharray="6 4"' : ""}/>`
+        + T(x + 31, 130, f, act ? "big on" : "big mut") + (act ? T(x + 31, 172, "ativo", "mono bd") + `<g class="tv" style="--x:0px;--y:48px;--d:${k * .5}s"><rect x="${x + 11}" y="40" width="40" height="20" rx="10" fill="#ffc83d"/>${T(x + 31, 54, "K", "pl")}</g>` : "");
+    }).join("") + (m === "warf" ? `<g class="pulse2"><rect x="106" y="30" width="108" height="26" rx="13" fill="#d61f3e"/>${T(160, 47, "varfarina", "on")}</g><path class="ln" style="stroke:#d61f3e;stroke-width:4" d="M130 62 l60 20 m0 -20 l-60 20"/>` : "")
+      + (m === "off" ? T(160, 60, "fígado: fatores sem vitamina K", "mut") : "")
+      + T(160, 216, m === "off" ? "inativos" : m === "on" ? "a vitamina K liga os 4 fatores" : "fatores inativos: coagula devagar", "big"));
+  },
+  fib: o => {
+    const lv = o.lv | 0, rods = [[60, 80, 20], [120, 100, -30], [200, 76, 40], [250, 110, -10], [90, 160, 0], [170, 150, 25], [236, 170, -35], [140, 196, 10]];
+    return SV("0 0 320 240", `
+      ${lv < 2 ? rods.map((r, k) => `<g transform="translate(${r[0]} ${r[1]}) rotate(${r[2]})"><path class="alb" style="animation-delay:${k * .25}s;stroke:${lv === 1 ? "#0d9fe9" : "#7a8ea3"}" fill="none" stroke-width="6" stroke-linecap="round" d="M-14 0 H14"/></g>`).join("") : ""}
+      ${lv === 1 ? `<g class="sweep"><circle cx="26" cy="132" r="18" fill="#ffc83d" stroke="#c79200" stroke-width="3"/>${T(26, 136, "IIa", "pl")}</g>` : ""}
+      ${lv >= 2 ? `<g>${["M40 70 L280 190", "M40 190 L280 70", "M40 130 L280 130", "M120 56 L120 206", "M200 56 L200 206", "M40 100 L280 166", "M40 160 L280 94"].map((d, k) => `<path class="draw" pathLength="100" style="animation-delay:${k * .1}s;stroke:#0d9fe9;stroke-width:3;fill:none;stroke-linecap:round" d="${d}"/>`).join("")}
+        ${[[80, 130], [160, 100], [230, 156], [150, 168]].map((p, k) => `<circle class="pulse2" cx="${p[0]}" cy="${p[1]}" r="10" fill="#d61f3e" stroke="#8e1228" stroke-width="2"/>`).join("")}
+        ${[[120, 130], [200, 130]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ffc83d" stroke="#c79200" stroke-width="2"/>${T(p[0], p[1] + 3, "XIII", "pl")}`).join("")}</g>` : ""}
+      ${T(160, 230, lv === 0 ? "fibrinogênio: solúvel no plasma" : lv === 1 ? "a trombina corta o fibrinogênio" : "rede de fibrina reforçada pelo XIII", "big")}`);
+  },
+  abo: o => {
+    const lv = o.lv | 0, G = [["A", 1, 0, "anti-B"], ["B", 0, 1, "anti-A"], ["AB", 1, 1, ""], ["O", 0, 0, "anti-A + anti-B"]];
+    const Y = (x, y, c) => `<path class="ln" style="stroke:${c};stroke-width:3" d="M${x} ${y} v8 M${x} ${y + 8} l-5 6 M${x} ${y + 8} l5 6"/>`;
+    return SV("0 0 320 240", G.map((g, k) => {
+      const cx = 44 + k * 77, hi = lv === 2 && (g[0] === "AB" || g[0] === "O");
+      return `<rect x="${cx - 34}" y="22" width="68" height="196" rx="18" fill="${hi ? "#dcf0fc" : "#ffffff"}" stroke="${hi ? "#0d9fe9" : "#d9e6f1"}" stroke-width="2.5" class="${hi ? "pulse2" : ""}"/>`
+        + T(cx, 48, g[0], "big")
+        + `<circle cx="${cx}" cy="96" r="22" fill="#e8505b" stroke="#8e1228" stroke-width="2"/><circle cx="${cx}" cy="96" r="8" fill="#f7b9a9" opacity=".7"/>`
+        + (g[1] ? `<path d="M${cx - 8} ${g[2] ? 66 : 62} l8 -10 l8 10z" fill="#0d9fe9" stroke="#0a74ab" stroke-width="1.5" transform="translate(${g[2] ? -10 : 0} 0)"/>` : "")
+        + (g[2] ? `<circle cx="${cx + (g[1] ? 12 : 0)}" cy="58" r="6" fill="#ffc83d" stroke="#c79200" stroke-width="1.5"/>` : "")
+        + T(cx, 130, "hemácia", "mono mut")
+        + (lv >= 1 ? (g[0] === "A" ? Y(cx, 150, "#ffc83d") : g[0] === "B" ? Y(cx, 150, "#0d9fe9") : g[0] === "O" ? Y(cx - 10, 150, "#0d9fe9") + Y(cx + 10, 150, "#ffc83d") : T(cx, 164, "nenhum", "mut")) + T(cx, 188, g[3] || "sem anticorpos", "mono mut") + T(cx, 204, "no plasma", "mono mut") : "");
+    }).join("") + (lv === 0 ? T(160, 236, "▲ antígeno A · ● antígeno B", "mut") : lv === 1 ? T(160, 236, "plasma: anticorpos contra o que falta", "mut") : T(160, 236, "AB recebe de todos · O doa para todos", "big")));
+  },
+  chain: o => {
+    const ns = o.nodes.map(x => typeof x === "string" ? { t: x } : x), n = ns.length;
+    const h = n >= 5 ? 34 : 38, g = Math.max(14, Math.min(44, (226 - n * h) / (n - 1))), pitch = h + g, y0 = 12, cyc = n * 1.5;
+    let s = `<path class="ln" d="M16 ${y0 + h / 2} V${y0 + (n - 1) * pitch + h / 2}" stroke-dasharray="3 6" opacity=".4"/>`;
+    s += `<g class="trav" style="--dy:${pitch * n}px;animation-duration:${cyc}s"><path d="M16 ${y0 + h / 2 - 9} c0 0 -6 7 -6 11 a6 6 0 0012 0c0 -4 -6 -11 -6 -11z" fill="#d61f3e"/></g>`;
+    ns.forEach((nd, i) => {
+      const y = y0 + i * pitch, blk = nd.k === "blk", hl = o.hl === i;
+      s += `<g class="nd" style="--d:${i * 1.5}s;--cyc:${cyc}s"><rect x="36" y="${y}" width="268" height="${h}" rx="14" fill="${blk ? "#fde3e8" : "#fff"}" stroke="${blk ? "#e0455b" : hl ? "#ffc83d" : "#d9e6f1"}" stroke-width="${hl ? 4 : 2.5}" ${blk ? 'stroke-dasharray="6 4"' : ""}/>
+        <circle cx="56" cy="${y + h / 2}" r="7" fill="${nd.c || "#0d9fe9"}"/>${T(72, y + h / 2 + 4, nd.t, blk ? "bd" : "", "start")}
+        ${blk ? `<path class="ln" style="stroke:#e0455b;stroke-width:3" d="M282 ${y + h / 2 - 6} l12 12 m0 -12 l-12 12"/>` : ""}</g>`;
+      if (i < n - 1) s += `<path class="ln flow" style="stroke:#0d9fe9" d="M170 ${y + h + 2} V${y + pitch - 8}"/><path class="ln" style="stroke:#0d9fe9" d="M164 ${y + pitch - 8} l6 6 l6 -6"/>`;
+    });
+    return SV("0 0 320 250", s);
+  }
+};
+
+const CH = (...nodes) => ({ nodes });
+const LS = [
+  { h: "O que tem dentro do tubo?", sc: "tube", m: "55% plasma, 45% hemácias (hematócrito), menos de 1% leucócitos e plaquetas.", s: [
+    ["Se você centrifuga uma amostra de sangue, os componentes se separam por densidade.", { lv: 0 }],
+    ["O plasma, a parte líquida e amarelada, sobe e ocupa cerca de 55% do volume. As hemácias vão para o fundo: cerca de 45%, o hematócrito.", { lv: 1 }],
+    ["Entre os dois fica uma camada branquinha, a papa leucocitária: leucócitos e plaquetas, menos de 1%.", { lv: 2 }]] },
+  { h: "A esponja de água do capilar", sc: "capil", m: "Albumina baixa, pressão oncótica baixa, edema.", s: [
+    ["A albumina é a proteína mais abundante do plasma (cerca de 60%). Ela é grande e não atravessa a parede do capilar.", { w: 0 }],
+    ["Como fica concentrada dentro do vaso, ela atrai água por osmose. Essa força se chama pressão oncótica.", { w: 1 }],
+    ["Se a albumina cai (desnutrição, doença do fígado ou do rim), a água escapa para o tecido e aparece o edema.", { mode: "low", w: 1 }]] },
+  { h: "O termostato do oxigênio", sc: "chain", m: "Hipóxia, rim, EPO, medula, mais hemácias.", s: [
+    ["Os rins funcionam como sensores: quando chega pouco O₂, eles percebem a hipóxia.", CH({ t: "Altitude, anemia ou hipóxia", c: "#64748b" }, "Rins detectam falta de O₂")],
+    ["Em resposta, liberam eritropoetina (EPO), um hormônio que viaja pelo sangue até a medula óssea.", CH("Rins detectam falta de O₂", "Liberam eritropoetina (EPO)", "EPO viaja pelo sangue", "Chega à medula óssea")],
+    ["A medula acelera a produção de hemácias. Com mais hemácias, mais O₂ é transportado e o estímulo diminui.", CH("EPO estimula a medula", "Mais eritroblastos e hemácias", "Mais O₂ chega aos tecidos", "Rins reduzem a EPO")]] },
+  { h: "A vida de uma hemácia", sc: "life", m: "120 dias de vida, fim no baço.", s: [
+    ["A hemácia nasce na medula óssea. Sem núcleo, ela é só uma bolsinha de hemoglobina.", { hl: "birth" }],
+    ["Ela circula por cerca de 120 dias. Sem núcleo, não consegue se reparar e vai envelhecendo.", { hl: "life" }],
+    ["No fim, macrófagos do baço (e do fígado) a fagocitam e reciclam o ferro e a globina.", { hl: "end" }]] },
+  { h: "Montando a hemoglobina", sc: "hb", m: "4 globinas + 4 hemes = até 4 O₂.", s: [
+    ["A hemoglobina adulta (HbA) é formada por quatro cadeias de globina: duas α e duas β.", { lv: 0 }],
+    ["Cada cadeia guarda um grupo heme, o anel com um átomo de ferro (Fe²⁺) no centro.", { lv: 1 }],
+    ["Cada heme se liga a uma molécula de O₂, então uma hemoglobina carrega até quatro O₂.", { lv: 2 }]] },
+  { h: "O táxi do ferro", sc: "chain", m: "Transferrina transporta. Ferritina guarda.", s: [
+    ["O ferro livre é tóxico, então ele nunca viaja sozinho pelo plasma.", CH("Ferro da dieta", "Absorvido no intestino", { t: "Ferro livre seria tóxico", c: "#d61f3e" })],
+    ["A transferrina, feita no fígado, agarra o ferro e o entrega onde precisa, principalmente à medula para fazer hemoglobina.", CH("Ferro absorvido", "Transferrina (no plasma)", "Medula óssea", "Síntese de hemoglobina")],
+    ["O que sobra é guardado como ferritina, sobretudo no fígado. Transferrina é o transporte; ferritina é o estoque.", CH("Ferro em excesso", "Transferrina leva ao fígado", { t: "Ferritina (estoque)", c: "#16a672" })]] },
+  { h: "Do heme à icterícia", sc: "chain", m: "Heme, biliverdina (verde), bilirrubina (amarela).", s: [
+    ["Quando o macrófago destrói a hemácia, ele separa a globina, o ferro e o heme.", CH("Hemácia velha", "Macrófago fagocita", "Globina + ferro + heme")],
+    ["O heme é quebrado em biliverdina (verde) e depois em bilirrubina (amarela), que viaja no plasma ligada à albumina.", CH({ t: "Heme", c: "#d61f3e" }, { t: "Biliverdina (verde)", c: "#16a672" }, { t: "Bilirrubina (amarela)", c: "#f2b705" }, "Transportada pela albumina")],
+    ["No fígado ela é conjugada e sai pela bile. Se acumula, pele e olhos ficam amarelos: icterícia.", CH("Bilirrubina chega ao fígado", "Conjugação no hepatócito", "Eliminada na bile", { t: "Se acumula: icterícia", c: "#f2b705" })]] },
+  { h: "Células que crescem e não dividem", sc: "div", m: "Sem B12 ou folato: DNA lento, célula grande (macrocítica).", s: [
+    ["Para se dividir, o precursor da hemácia precisa copiar o DNA. A B12 e o ácido fólico são ingredientes dessa cópia.", { hl: "n" }],
+    ["Sem eles, o DNA demora a ficar pronto: a célula continua crescendo, mas não consegue se dividir.", { hl: "d" }],
+    ["Resultado: menos hemácias, porém maiores (macrocíticas). É a anemia megaloblástica.", { hl: "r" }]] },
+  { h: "Quem lidera os leucócitos?", sc: "bars", m: "NLMEB: Nunca Liberte Monstros Enormes e Bravos.", s: [
+    ["Os leucócitos formam a defesa do sangue e vêm em cinco tipos, em proporções bem diferentes.", { hl: -1 }],
+    ["Os neutrófilos lideram: 50 a 70% do total. São os primeiros a chegar nas infecções bacterianas.", { hl: 0 }],
+    ["A ordem decrescente segue a sigla NLMEB: neutrófilos, linfócitos, monócitos, eosinófilos e basófilos.", { hl: 0 }]] },
+  { h: "O caçador de vermes", sc: "defense", m: "Eosinófilo: parasita grande (helminto) e alergia.", s: [
+    ["Os eosinófilos são reconhecidos pelos grânulos laranja e pelo núcleo em duas partes.", { inv: null }],
+    ["Contra helmintos, grandes demais para serem fagocitados, eles liberam o conteúdo dos grânulos direto sobre o parasita.", { inv: "worm" }],
+    ["Também participam das alergias, por isso sobem na asma, na rinite e nas infecções por vermes.", { inv: "pollen" }]] },
+  { h: "A fábrica de plaquetas", sc: "mk", m: "Plaqueta é um pedacinho de megacariócito, sem núcleo.", s: [
+    ["Na medula óssea vivem os megacariócitos: células gigantes, com núcleo de vários lóbulos.", { lv: 0 }],
+    ["O hormônio trombopoetina (TPO), feito sobretudo no fígado, estimula esses gigantes.", { lv: 1 }],
+    ["Cada megacariócito se fragmenta e libera milhares de plaquetas: pedaços sem núcleo que duram de 8 a 10 dias.", { lv: 2 }]] },
+  { h: "Fechando um vazamento", sc: "chain", m: "Primeiro contrai, depois tampona, por fim costura.", s: [
+    ["Ao romper o vaso, ele se contrai na hora para reduzir o fluxo e o sangramento.", CH({ t: "Vaso lesionado", c: "#d61f3e" }, "Vasoconstrição (reduz o fluxo)")],
+    ["Depois as plaquetas aderem à lesão e se agregam, formando o tampão. É a hemostasia primária.", CH("Vasoconstrição", "Plaquetas aderem e se agregam", "Tampão plaquetário (primária)")],
+    ["Por fim a cascata de coagulação tece a rede de fibrina por cima do tampão. É a hemostasia secundária.", CH("Tampão plaquetário", "Cascata de coagulação", "Rede de fibrina (secundária)", "Coágulo estável")]] },
+  { h: "A cola das plaquetas", sc: "adh", m: "vWF liga o colágeno ao GPIb da plaqueta.", s: [
+    ["Quando o endotélio se rompe, o colágeno que fica embaixo dele é exposto ao sangue.", { lv: 0 }],
+    ["O fator de von Willebrand (vWF) gruda no colágeno e se estica ao longo da lesão.", { lv: 1 }],
+    ["A plaqueta se encaixa no vWF pelo receptor GPIb, adere à lesão e se achata, ativada.", { lv: 2 }]] },
+  { h: "Aspirina: freando a agregação", sc: "chain", m: "Aspirina bloqueia a COX-1, e sem TXA₂ não há agregação.", s: [
+    ["Plaquetas ativadas produzem tromboxano A₂ (TXA₂), um sinal que chama outras plaquetas.", CH("Plaqueta ativada", "Ácido araquidônico", "COX-1", "Tromboxano A₂", "Mais plaquetas agregam")],
+    ["A aspirina inibe a COX-1 de forma irreversível e o caminho trava.", CH("Aspirina", "COX-1 bloqueada", { t: "Sem tromboxano A₂", k: "blk" })],
+    ["Sem TXA₂, a agregação fica fraca. Como a plaqueta não tem núcleo, o efeito dura os 8 a 10 dias da sua vida.", CH("Menos TXA₂", "Agregação reduzida", "Efeito dura a vida da plaqueta")]] },
+  { h: "Qual via o exame testa?", sc: "casc", m: "TP mede a via extrínseca. TTPa mede a intrínseca.", s: [
+    ["A coagulação tem duas portas de entrada que se encontram no fator X: a via intrínseca e a extrínseca.", { hl: "all" }],
+    ["A extrínseca começa com o fator tecidual, liberado pelo tecido lesado, e o fator VII. Quem a mede é o TP (INR).", { hl: "ext" }],
+    ["A intrínseca usa os fatores XII, XI, IX e VIII e é medida pelo TTPa. Depois do X, as duas seguem juntas.", { hl: "int" }]] },
+  { h: "Vitamina K: o interruptor dos fatores", sc: "vitk", m: "II, VII, IX e X (e as proteínas C e S). A varfarina bloqueia.", s: [
+    ["O fígado produz os fatores II, VII, IX e X ainda inativos.", { mode: "off" }],
+    ["A vitamina K ativa esses quatro fatores, permitindo que se prendam ao cálcio e às membranas das plaquetas.", { mode: "on" }],
+    ["A varfarina bloqueia a vitamina K: os fatores ficam inativos e o sangue demora a coagular.", { mode: "warf" }]] },
+  { h: "A tesoura que faz a rede", sc: "fib", m: "Trombina corta o fibrinogênio. O fator XIII reforça.", s: [
+    ["O fibrinogênio é uma proteína solúvel que circula no plasma.", { lv: 0 }],
+    ["A trombina (fator IIa) corta o fibrinogênio, que vira monômeros de fibrina.", { lv: 1 }],
+    ["Os monômeros se unem em uma rede e o fator XIII reforça as ligações. A rede prende hemácias e plaquetas: é o coágulo estável.", { lv: 2 }]] },
+  { h: "Desmanchando o coágulo", sc: "chain", m: "t-PA, plasmina, fibrina quebrada (D-dímero).", s: [
+    ["Depois que o vaso cicatriza, o coágulo precisa sumir. Esse processo é a fibrinólise.", CH("Vaso cicatrizado", "Coágulo não é mais necessário", "Fibrinólise começa")],
+    ["O ativador t-PA transforma o plasminogênio, que já está preso na fibrina, em plasmina.", CH("t-PA", "Plasminogênio", { t: "Plasmina (ativa)", c: "#16a672" })],
+    ["A plasmina é a tesoura da fibrina: corta a rede e libera fragmentos, como o D-dímero.", CH("Plasmina", "Corta a fibrina", "Fragmentos: D-dímero")]] },
+  { h: "O freio da trombina", sc: "chain", m: "Heparina + antitrombina III = freio mil vezes mais rápido.", s: [
+    ["O próprio plasma tem um freio natural da coagulação: a antitrombina III.", CH("Antitrombina III", "Inativa trombina e fator Xa", "Freio natural, mas lento")],
+    ["A heparina se liga à antitrombina e a deixa cerca de mil vezes mais rápida.", CH("Heparina", "Antitrombina III", { t: "Ativada ≈ 1000 vezes", c: "#16a672" })],
+    ["Com a trombina e o fator Xa inativados, forma-se menos fibrina e o coágulo cresce menos.", CH("Trombina e Xa inativados", "Menos fibrina", "Menos coágulo")]] },
+  { h: "Antígenos e anticorpos do ABO", sc: "abo", m: "AB recebe de todos. O doa para todos.", s: [
+    ["O grupo sanguíneo depende dos antígenos na superfície das hemácias: A, B, os dois (AB) ou nenhum (O).", { lv: 0 }],
+    ["O plasma carrega anticorpos contra os antígenos que a pessoa não tem: A tem anti-B, B tem anti-A, O tem os dois e AB não tem nenhum.", { lv: 1 }],
+    ["Sem anticorpos, o AB não ataca nenhuma hemácia recebida. O não tem antígenos, então suas hemácias não são atacadas.", { lv: 2 }]] }
+];
+
+/* ---------- estado ---------- */
+const KEY = "parcialito-fisio-sanguinea-v1";
+let pool, i, hits, answered, wrong, picked = null, res = [], streak = 0, best = 0, inLesson = false, lList = [], li = 0, ls = 0;
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ pool: pool.map(n => Q.indexOf(n)), i, hits, answered, picked, res, streak, best,
+      wrong: wrong.map(w => ({ q: Q.indexOf(w.n), k: w.k })) }));
+  } catch (e) {}
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (!s || !Array.isArray(s.pool) || !s.pool.length || s.pool.some(x => !Q[x])) return false;
+    pool = s.pool.map(x => Q[x]); i = s.i | 0; hits = s.hits | 0; answered = false; streak = s.streak | 0; best = s.best | 0;
+    res = Array.isArray(s.res) ? s.res : pool.map(() => null);
+    wrong = (s.wrong || []).filter(w => Q[w.q]).map(w => ({ n: Q[w.q], k: w.k }));
+    picked = s.picked ?? null;
+    if (i >= pool.length) { finish(); return true; }
+    show();
+    if (s.answered && picked !== null) { answered = true; paint(picked, true); }
+    return true;
+  } catch (e) { return false; }
+}
+function start(list) {
+  pool = list; i = 0; hits = 0; answered = false; wrong = []; picked = null; streak = 0; best = 0; res = list.map(() => null);
+  save(); show(); sfx("start");
+}
+function peek() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (!s || !Array.isArray(s.pool) || !s.pool.length) return null;
+    return { i: s.i | 0, total: s.pool.length, done: (s.i | 0) >= s.pool.length };
+  } catch (e) { return null; }
+}
+
+/* ---------- capa ---------- */
+const BUBBLES = ["bora circular!", "oi, eu sou a Gotinha", "entrega de O₂!", "100% hematócrito", "pode vir sem medo"];
+function landing() {
+  stopHero(); inLesson = false;
+  const s = peek();
+  const label = s ? (s.done ? "Ver meu resultado" : `Continuar · ${Math.min(s.i + 1, s.total)} de ${s.total}`) : "Começar";
+  const orb = [[104, 11, 1, "-2s"], [138, 15, .75, "-7s"], [84, 19, 1.15, "-12s"]].map(o => `<i class="oc" style="--r:${o[0]}px;--t:${o[1]}s;--s:${o[2]};--dl:${o[3]}"></i>`).join("");
+  app.innerHTML = `
+  <section class="hero" aria-label="Apresentação">
+    <canvas class="hcv" aria-hidden="true"></canvas><div class="tint"></div>
+    <div class="hin">
+      <div class="hcopy">
+        <span class="eyebrow rise" style="--d:.05s">Parcialito · Fisiologia</span>
+        <h1 class="rise" style="--d:.12s"><span class="h-a">Fisiologia</span><span class="h-b">sanguínea</span></h1>
+        <p class="lead rise" style="--d:.22s">Plasma, hemácias, defesa, coagulação e ABO em ${Q.length} questões. Errou? Uma aula animada mostra o processo passo a passo.</p>
+        <ul class="chips rise" style="--d:.3s"><li class="chip"><b>${Q.length}</b> questões</li><li class="chip"><b>6</b> temas</li><li class="chip"><b>${LS.length}</b> aulas animadas</li></ul>
+        <div class="cta rise" style="--d:.4s">${btn(label, s ? "cont" : "go", "blood pulse")}${s ? btn("Começar do zero", "go", "glass") : ""}</div>
+      </div>
+      <div class="stage" aria-hidden="true">${orb}<span class="say" id="say">${BUBBLES[0]}</span><div class="gota-big" id="gb">${gota("happy")}</div></div>
+    </div>
+  </section>`;
+  heroM = Micro(app.querySelector(".hcv"), { animate: true, dens: 15000, max: 46 });
+  document.getElementById("go").addEventListener("click", () => start(Q));
+  const c = document.getElementById("cont"); if (c) c.addEventListener("click", () => { sfx("start"); load(); });
+  const g = document.getElementById("gb"); let b = 0;
+  g.addEventListener("click", () => { sfx("drop"); g.classList.remove("boing"); void g.getBoundingClientRect(); g.classList.add("boing"); b = (b + 1) % BUBBLES.length; document.getElementById("say").textContent = BUBBLES[b]; });
+}
+
+/* ---------- quiz ---------- */
+function show() {
+  inLesson = false; stopHero();
+  const n = pool[i], tp = TOP[n.t], total = pool.length;
+  const cell = k => res[k] === 1 ? `<span class="mc ok">${CHK}</span>` : res[k] === 0 ? `<span class="mc bad">${XX}</span>` : `<span class="mc ${k === i ? "cur" : ""}">${k + 1}</span>`;
+  app.innerHTML = `
+  <div class="qgrid">
+    <aside class="side card">
+      <div class="qnum"><b>${pad(i + 1)}</b><span>/ ${pad(total)}</span></div>
+      <span class="tpill" style="--tc:${tp.c}">${tp.n}</span>
+      <div class="map" aria-label="Mapa de progresso">${pool.map((_, k) => cell(k)).join("")}</div>
+      <div class="sts"><div class="st"><small>Acertos</small><b>${hits}</b></div><div class="st ${streak >= 3 ? "hot" : ""}"><small>Sequência</small><b>${DROP}${streak}</b></div></div>
+    </aside>
+    <section class="qmain card">
+      <h2 class="qt">${n.q}</h2>
+      <ul class="opts">${n.o.map((t, k) => `<li><button class="opt" type="button" data-k="${k}"><span class="k"><i>${L[k]}</i></span><span class="t">${t}</span></button></li>`).join("")}</ul>
+      <div id="fb"></div>
+      <div class="row end"><span id="nxw" hidden>${btn(i + 1 === total ? "Ver resultado" : "Próxima questão", "next", "blood")}</span></div>
+    </section>
+  </div>`;
+  answered = false;
+  app.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => pick(+b.dataset.k)));
+  document.getElementById("next").addEventListener("click", next);
+}
+function pick(k) {
+  if (answered) return;
+  answered = true; picked = k;
+  const n = pool[i], right = k === n.a;
+  if (right) { hits++; streak++; best = Math.max(best, streak); } else { wrong.push({ n, k }); streak = 0; }
+  res[i] = right ? 1 : 0;
+  save(); paint(k, false);
+  sfx(right ? (streak >= 3 ? "streak" : "ok") : "bad");
+}
+const OKS = ["É isso aí!", "Perfeito!", "Mandou bem!", "Na veia!", "Boa!"], BADS = ["Quase!", "Opa, essa pegou.", "Sem estresse.", "Anota essa.", "Vai ficar fácil."];
+function paint(k, restore) {
+  const n = pool[i], right = k === n.a;
+  app.querySelectorAll(".opt").forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === n.a) b.classList.add("ok"); else if (idx === k) b.classList.add("bad"); else b.classList.add("dim");
+  });
+  if (!restore) {
+    const m = app.querySelectorAll(".mc")[i]; if (m) { m.className = "mc " + (right ? "ok" : "bad"); m.innerHTML = right ? CHK : XX; }
+    const st = app.querySelectorAll(".st"); if (st[0]) st[0].querySelector("b").textContent = hits;
+    if (st[1]) { st[1].className = "st " + (streak >= 3 ? "hot" : ""); st[1].querySelector("b").innerHTML = DROP + streak; }
+  }
+  document.getElementById("fb").innerHTML = `<div class="fb ${right ? "ok" : "bad"}"><div class="gw">${gota(right ? "happy" : "sad")}</div><div class="fbt"><strong>${(right ? OKS : BADS)[i % 5]}</strong><p>${n.e}</p>${right && streak >= 2 ? `<span class="fire">Sequência de ${streak}</span>` : ""}</div></div>`;
+  const nx = document.getElementById("nxw"); nx.hidden = false;
+  if (!restore) document.getElementById("next").focus({ preventScroll: true });
+}
+function next() {
+  if (!answered) return; sfx("click"); i++; answered = false; picked = null; save();
+  i < pool.length ? show() : finish(true); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- resultado ---------- */
+function finish(fresh) {
+  inLesson = false; stopHero();
+  const total = pool.length, pct = Math.round(hits / total * 100);
+  const msg = pct >= 85 ? "Sangue <em>frio</em> e nota alta!" : pct >= 60 ? "Bom <em>ritmo</em>, falta pouco." : "Vale uma <em>aulinha</em> nos erros.";
+  app.innerHTML = `
+  <section class="res card">
+    <div class="rb"><canvas class="hcv" aria-hidden="true"></canvas><div class="tint"></div>
+      <span class="eyebrow2">Resultado</span>
+      <div class="ring" style="--p:${pct}"><div><b>${pct}%</b><span>de acerto</span></div></div>
+      <h2>${msg}</h2>
+      <div class="stats"><div class="stat"><b>${hits}</b>acertos</div><div class="stat"><b>${total - hits}</b>erros</div><div class="stat"><b>${best}</b>melhor sequência</div></div>
+    </div>
+    <div class="rbody">
+      <div class="row" style="justify-content:center">
+        ${wrong.length ? btn(`Aprender com os erros (${wrong.length})`, "learn", "blood pulse") : ""}
+        ${btn("Refazer tudo", "redo", "soft")}
+        ${wrong.length ? btn(`Refazer só os erros`, "errs", "soft") : ""}
+      </div>
+      ${wrong.length ? `<div class="review"><div class="sect">Revisar erros (${wrong.length})</div>${wrong.map((w, x) => `
+        <div class="rev"><small>${TOP[w.n.t].n}</small><div class="q">${w.n.q}</div>
+        <div class="yours">Sua resposta: ${w.n.o[w.k]}</div><div class="right">Correta: ${w.n.o[w.n.a]}</div><div>${w.n.e}</div>
+        <div><button class="btn soft sm lsn" type="button" data-w="${x}">Ver aula<span class="ar" aria-hidden="true">${ARR}</span></button></div></div>`).join("")}</div>` : ""}
+    </div>
+  </section>`;
+  Micro(app.querySelector(".hcv"), { animate: false, dens: 7000, max: 60, seed: 5 });
+  document.getElementById("redo").addEventListener("click", () => start(Q));
+  const lr = document.getElementById("learn"); if (lr) lr.addEventListener("click", () => learn(0));
+  app.querySelectorAll(".lsn").forEach(b => b.addEventListener("click", () => learn(+b.dataset.w)));
+  const e = document.getElementById("errs"); if (e) e.addEventListener("click", () => start(wrong.map(w => w.n)));
+  if (fresh) { sfx("done"); if (pct >= 60) confetti(); }
+}
+
+/* ---------- aulas ---------- */
+function learn(from = 0) {
+  lList = wrong.map(w => w.n).filter(n => LS[Q.indexOf(n)]);
+  if (!lList.length) return finish();
+  li = from; ls = 0; inLesson = true; sfx("start"); lesson();
+}
+function lesson() {
+  const n = lList[li], d = LS[Q.indexOf(n)], st = d.s[ls];
+  const last = ls === d.s.length - 1, lastLesson = li === lList.length - 1;
+  app.innerHTML = `
+  <section class="lesson card">
+    <div class="meta"><span>Aula <b>${li + 1}</b> de ${lList.length}</span><span>${TOP[n.t].n} · passo <b>${ls + 1}</b> de ${d.s.length}</span></div>
+    <div class="vein"><i style="width:${((li + (ls + 1) / d.s.length) / lList.length) * 100}%"></i></div>
+    <div class="lh"><h2>${d.h}</h2><div class="yq">Questão que você errou: ${n.q}</div></div>
+    <div class="scene"><canvas class="scv" aria-hidden="true"></canvas><div class="veil"></div>${SC[d.sc](st[1])}</div>
+    <div class="coach"><div class="cm">${gota(last ? "happy" : "wow")}</div><div class="talk">${st[0]}</div></div>
+    ${last ? `<div class="tip"><b>Macete</b>${d.m}</div>` : ""}
+    <div class="dots" aria-hidden="true">${d.s.map((_, k) => `<i class="${k === ls ? "on" : ""}"></i>`).join("")}</div>
+    <div class="row">
+      <button class="btn soft sm" id="lprev" type="button" ${li === 0 && ls === 0 ? "disabled" : ""}>Voltar</button>
+      ${btn(!last ? "Próximo passo" : lastLesson ? "Concluir" : "Próxima aula", "lnext", last && lastLesson ? "ok" : "blood")}
+    </div>
+    <div class="row" style="justify-content:center"><button class="btn soft sm" id="lexit" type="button">Sair das aulas</button></div>
+  </section>`;
+  Micro(app.querySelector(".scv"), { animate: false, dens: 5200, max: 40, seed: li * 7 + ls + 3 });
+  document.getElementById("lnext").addEventListener("click", lNext);
+  document.getElementById("lprev").addEventListener("click", lPrev);
+  document.getElementById("lexit").addEventListener("click", () => { inLesson = false; finish(); });
+}
+function lNext() {
+  const d = LS[Q.indexOf(lList[li])];
+  if (ls < d.s.length - 1) { ls++; sfx("click"); lesson(); return; }
+  if (li < lList.length - 1) { li++; ls = 0; sfx("ok"); lesson(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  inLesson = false; finish(true);
+}
+function lPrev() {
+  if (ls > 0) ls--; else if (li > 0) { li--; ls = LS[Q.indexOf(lList[li])].s.length - 1; } else return;
+  sfx("click"); lesson();
+}
+
+/* ---------- teclado ---------- */
+document.addEventListener("keydown", ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (inLesson) { if (ev.key === "ArrowRight") lNext(); if (ev.key === "ArrowLeft") lPrev(); return; }
+  if (!pool || i >= pool.length || !document.querySelector(".qgrid")) return;
+  const k = L.indexOf(ev.key.toUpperCase());
+  if (k > -1 && ev.key.length === 1 && !answered) pick(k);
+  else if (ev.key === "Enter" && answered && document.activeElement.id !== "next") next();
+});
+
+paintBg();
+landing();
+</script>
+
+</body></html>
